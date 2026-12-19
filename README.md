@@ -17,6 +17,36 @@ The platform combines artificial intelligence, semantic duplicate detection, GPS
 
 ## 🛠️ Technology Stack
 
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Citizens] --> B[Citizen Portal - Streamlit]
+    C[Administrators] --> D[Admin Dashboard]
+
+    B --> E[Complaint Processing]
+    E --> F[AI Image Analysis - CLIP]
+    E --> G[Semantic Duplicate Detection]
+    E --> H[Priority Scoring Engine]
+    E --> I[GPS Location Capture]
+
+    B --> J[Email OTP Verification]
+    J --> K[Gmail SMTP]
+
+    F --> L[(MySQL Database)]
+    G --> L
+    H --> L
+    I --> L
+    E --> L
+
+    D --> L
+    L --> M[Complaint Management]
+    L --> N[Indian Civic Analytics]
+    N --> O[Charts and Geographic Insights]
+```
+
+The architecture illustrates citizen reporting, AI-powered analysis, complaint prioritization, secure tracking, database storage, and administrative analytics.
+
 | Component | Technology |
 |---|---|
 | Programming Language | Python |
