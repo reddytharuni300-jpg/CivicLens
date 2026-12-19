@@ -20,6 +20,14 @@ from streamlit_geolocation import streamlit_geolocation
 
 from ai_analyzer import analyze_civic_image
 from priority_engine import calculate_priority, calculate_distance
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+
 from semantic_duplicate_detector import find_semantic_matches
 
 
