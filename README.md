@@ -59,6 +59,28 @@ The architecture illustrates citizen reporting, AI-powered analysis, complaint p
 | Database Connectivity | SQLAlchemy |
 | Email Authentication | Gmail SMTP |
 
+## 🧩 Core Modules
+
+| Module | Description |
+|---|---|
+| Citizen Portal | Submit civic complaints with descriptions, images and GPS locations. |
+| AI Image Analyzer | Classify civic issues using CLIP-based image analysis. |
+| Priority Engine | Calculate complaint priority based on issue category and severity. |
+| Duplicate Detection | Identify semantically similar complaints using Sentence Transformers. |
+| Complaint Tracking | Track complaint progress using secure email OTP verification. |
+| Admin Management | Manage complaints, departments, statuses and feedback. |
+| Indian Civic Analytics | Visualize complaint trends, categories, priorities and geographical patterns. |
+
+## ⭐ Key Highlights
+
+- AI-assisted civic issue identification.
+- Intelligent complaint prioritization.
+- Semantic duplicate complaint detection.
+- Secure email-based citizen verification.
+- GPS-enabled complaint reporting.
+- Data-driven civic administration.
+- Interactive analytics dashboards.
+
 ## 📁 Project Structure
 
 ```text
