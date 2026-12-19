@@ -1,4 +1,4 @@
-# 🇮🇳 CivicLens – AI-Powered Smart City Complaint & Resolution Analytics
+# CivicLens – AI-Powered Smart City Complaint & Resolution Analytics
 
 CivicLens is an AI-powered civic complaint management and analytics platform designed to improve how citizens report public infrastructure problems and how authorities prioritize and resolve them.
 
@@ -17,6 +17,36 @@ The platform combines artificial intelligence, semantic duplicate detection, GPS
 
 ## 🛠️ Technology Stack
 
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Citizens] --> B[Citizen Portal - Streamlit]
+    C[Administrators] --> D[Admin Dashboard]
+
+    B --> E[Complaint Processing]
+    E --> F[AI Image Analysis - CLIP]
+    E --> G[Semantic Duplicate Detection]
+    E --> H[Priority Scoring Engine]
+    E --> I[GPS Location Capture]
+
+    B --> J[Email OTP Verification]
+    J --> K[Gmail SMTP]
+
+    F --> L[(MySQL Database)]
+    G --> L
+    H --> L
+    I --> L
+    E --> L
+
+    D --> L
+    L --> M[Complaint Management]
+    L --> N[Indian Civic Analytics]
+    N --> O[Charts and Geographic Insights]
+```
+
+The architecture illustrates citizen reporting, AI-powered analysis, complaint prioritization, secure tracking, database storage, and administrative analytics.
+
 | Component | Technology |
 |---|---|
 | Programming Language | Python |
@@ -28,6 +58,28 @@ The platform combines artificial intelligence, semantic duplicate detection, GPS
 | Data Processing | Pandas |
 | Database Connectivity | SQLAlchemy |
 | Email Authentication | Gmail SMTP |
+
+## 🧩 Core Modules
+
+| Module | Description |
+|---|---|
+| Citizen Portal | Submit civic complaints with descriptions, images and GPS locations. |
+| AI Image Analyzer | Classify civic issues using CLIP-based image analysis. |
+| Priority Engine | Calculate complaint priority based on issue category and severity. |
+| Duplicate Detection | Identify semantically similar complaints using Sentence Transformers. |
+| Complaint Tracking | Track complaint progress using secure email OTP verification. |
+| Admin Management | Manage complaints, departments, statuses and feedback. |
+| Indian Civic Analytics | Visualize complaint trends, categories, priorities and geographical patterns. |
+
+## ⭐ Key Highlights
+
+- AI-assisted civic issue identification.
+- Intelligent complaint prioritization.
+- Semantic duplicate complaint detection.
+- Secure email-based citizen verification.
+- GPS-enabled complaint reporting.
+- Data-driven civic administration.
+- Interactive analytics dashboards.
 
 ## 📁 Project Structure
 
