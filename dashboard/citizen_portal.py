@@ -9,6 +9,7 @@ import hmac
 import time
 import smtplib
 import pandas as pd
+import tempfile
 from email.message import EmailMessage
 
 from pathlib import Path
@@ -47,6 +48,13 @@ UPLOAD_DIR = BASE_DIR / "uploads"
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
 load_dotenv(BASE_DIR / ".env", override=True)
+# Load Streamlit Cloud secrets
+try:
+    for key, value in st.secrets.items():
+        if isinstance(value, (str, int, float)):
+            os.environ[key] = str(value)
+except Exception:
+    pass
 
 DUPLICATE_RADIUS_METERS = 100
 SEMANTIC_SIMILARITY_THRESHOLD = 0.72
@@ -56,8 +64,10 @@ MAX_OTP_ATTEMPTS = 5
 
 
 
+
 # =====================================================
-# 2. DATABASE CONNECTION - AIVEN CLOUD MYSQL
+# DATABASE CONNECTION - AIVEN CLOUD MYSQL
+# LOCAL + STREAMLIT CLOUD SUPPORT
 # =====================================================
 
 @st.cache_resource
@@ -67,8 +77,7 @@ def get_engine():
         "DB_USER",
         "DB_PASSWORD",
         "DB_HOST",
-        "DB_NAME",
-        "DB_SSL_CA"
+        "DB_NAME"
     ]
 
     missing = [
@@ -78,21 +87,38 @@ def get_engine():
 
     if missing:
         raise ValueError(
-            "Missing .env settings: " + ", ".join(missing)
+            "Missing database settings: " + ", ".join(missing)
         )
 
-    # Locate the Aiven CA certificate
-    ca_path = Path(os.getenv("DB_SSL_CA"))
+    # Load CA certificate from Streamlit Secrets or local file
+    ca_content = os.getenv("DB_SSL_CA_CONTENT")
 
-    if not ca_path.is_absolute():
-        ca_path = BASE_DIR / ca_path
+    if ca_content:
+
+        ca_path = (
+            Path(tempfile.gettempdir())
+            / "civiclens-aiven-ca.pem"
+        )
+
+        ca_path.write_text(
+            ca_content.strip() + "\n",
+            encoding="utf-8"
+        )
+
+    else:
+
+        ca_path = Path(
+            os.getenv("DB_SSL_CA", "ca.pem")
+        )
+
+        if not ca_path.is_absolute():
+            ca_path = BASE_DIR / ca_path
 
     if not ca_path.exists():
         raise FileNotFoundError(
             f"Aiven CA certificate not found: {ca_path}"
         )
 
-    # Create MySQL connection URL
     url = URL.create(
         "mysql+pymysql",
         username=os.getenv("DB_USER"),
@@ -102,15 +128,12 @@ def get_engine():
         database=os.getenv("DB_NAME")
     )
 
-    # Require SSL and verify using Aiven CA certificate
-    ssl_config = {
-        "ca": str(ca_path)
-    }
-
     engine = create_engine(
         url,
         connect_args={
-            "ssl": ssl_config
+            "ssl": {
+                "ca": str(ca_path)
+            }
         },
         pool_pre_ping=True,
         pool_recycle=300,
