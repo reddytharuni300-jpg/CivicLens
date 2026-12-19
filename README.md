@@ -1,4 +1,4 @@
-# 🇮🇳 CivicLens – AI-Powered Smart City Complaint & Resolution Analytics
+# CivicLens – AI-Powered Smart City Complaint & Resolution Analytics
 
 CivicLens is an AI-powered civic complaint management and analytics platform designed to improve how citizens report public infrastructure problems and how authorities prioritize and resolve them.
 
