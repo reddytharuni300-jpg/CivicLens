@@ -55,8 +55,9 @@ OTP_EXPIRY_SECONDS = 300
 MAX_OTP_ATTEMPTS = 5
 
 
+
 # =====================================================
-# 2. DATABASE CONNECTION
+# 2. DATABASE CONNECTION - AIVEN CLOUD MYSQL
 # =====================================================
 
 @st.cache_resource
@@ -66,7 +67,8 @@ def get_engine():
         "DB_USER",
         "DB_PASSWORD",
         "DB_HOST",
-        "DB_NAME"
+        "DB_NAME",
+        "DB_SSL_CA"
     ]
 
     missing = [
@@ -79,6 +81,18 @@ def get_engine():
             "Missing .env settings: " + ", ".join(missing)
         )
 
+    # Locate the Aiven CA certificate
+    ca_path = Path(os.getenv("DB_SSL_CA"))
+
+    if not ca_path.is_absolute():
+        ca_path = BASE_DIR / ca_path
+
+    if not ca_path.exists():
+        raise FileNotFoundError(
+            f"Aiven CA certificate not found: {ca_path}"
+        )
+
+    # Create MySQL connection URL
     url = URL.create(
         "mysql+pymysql",
         username=os.getenv("DB_USER"),
@@ -88,7 +102,23 @@ def get_engine():
         database=os.getenv("DB_NAME")
     )
 
-    return create_engine(url, pool_pre_ping=True)
+    # Require SSL and verify using Aiven CA certificate
+    ssl_config = {
+        "ca": str(ca_path)
+    }
+
+    engine = create_engine(
+        url,
+        connect_args={
+            "ssl": ssl_config
+        },
+        pool_pre_ping=True,
+        pool_recycle=300,
+        pool_size=5,
+        max_overflow=5
+    )
+
+    return engine
 
 
 # =====================================================
